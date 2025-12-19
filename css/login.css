@@ -1,0 +1,202 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Nền gradient xanh đậm giống phong cách Azota */
+    background: linear-gradient(135deg, #1a2c5b 0%, #0d1b3e 100%);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    background: white;
+    width: 380px;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+/* Phần Logo */
+.logo i {
+    font-size: 50px;
+    color: #1a2c5b;
+    margin-bottom: 10px;
+}
+.logo h2 {
+    color: #1a2c5b;
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+h3 {
+    margin: 20px 0 30px;
+    color: #555;
+    font-weight: 600;
+}
+
+/* --- XỬ LÝ INPUT VÀ ICON MẮT --- */
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+/* Icon bên trái (User và Ổ khóa) */
+.input-group .input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    z-index: 2;
+}
+
+/* Icon con mắt bên phải (Click được) */
+.input-group .toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    cursor: pointer;
+    z-index: 2;
+    padding: 5px; /* Tăng diện tích bấm */
+    transition: 0.2s;
+}
+
+.input-group .toggle-password:hover {
+    color: #1a2c5b;
+}
+
+/* Ô nhập liệu */
+.input-group input {
+    width: 100%;
+    /* Padding: Trên - Phải (40px để tránh đè icon mắt) - Dưới - Trái */
+    padding: 14px 40px 14px 45px; 
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #1a2c5b;
+    box-shadow: 0 0 8px rgba(26, 44, 91, 0.2);
+}
+
+/* Nút bấm Đăng nhập */
+.btn-login {
+    width: 100%;
+    padding: 14px;
+    background: #1a2c5b;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-login:hover {
+    background: #2a4585;
+}
+
+/* Thông báo lỗi */
+.error-msg {
+    background: #ffe6e6;
+    color: #d63031;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Link Quên mật khẩu (Căn phải) */
+.options-right {
+    text-align: right;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+.options-right a {
+    color: #1a2c5b;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Đường kẻ phân cách */
+.divider {
+    position: relative;
+    margin: 25px 0;
+    text-align: center;
+}
+
+.divider::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #e0e0e0;
+    z-index: 0;
+}
+
+.divider span {
+    position: relative;
+    background: white;
+    padding: 0 10px;
+    color: #888;
+    font-size: 13px;
+    z-index: 1;
+}
+
+/* Nút Google */
+.btn-google {
+    width: 100%;
+    padding: 10px;
+    background: white;
+    color: #333;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.btn-google:hover {
+    background: #f8f9fa;
+    border-color: #ccc;
+}
+
+.btn-google img {
+    width: 20px;
+    height: 20px;
+}
+
+/* Footer link (Đăng ký) */
+.footer-login {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #666;
+}
+.footer-login a {
+    color: #1a2c5b;
+    text-decoration: none;
+    font-weight: 600;
+}
