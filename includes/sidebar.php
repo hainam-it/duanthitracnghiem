@@ -31,17 +31,46 @@
             </a>
         </li>
         <li class="<?php echo ($page == 'users') ? 'active' : ''; ?>">
-            <a href="#">
-                <i class="fa-solid fa-users"></i>
+            <a href="users.php"> <i class="fa-solid fa-users"></i>
                 <span class="text">Học sinh & GV</span>
             </a>
         </li>
 
         <li class="<?php echo ($page == 'settings') ? 'active' : ''; ?>">
-            <a href="#">
-                <i class="fa-solid fa-gear"></i>
+            <a href="settings.php"> <i class="fa-solid fa-gear"></i>
                 <span class="text">Cấu hình</span>
             </a>
         </li>
     </ul>
+
+    <script>
+    // 1. Kiểm tra xem người dùng đã lưu chế độ tối chưa
+    const currentTheme = localStorage.getItem('theme');
+    const btn = document.getElementById('darkModeBtn');
+    
+    // Nếu đã lưu là 'dark' thì bật ngay khi load trang
+    if (currentTheme === 'dark') {
+        document.body.classList.add('dark-mode');
+        if(btn) btn.innerHTML = '<i class="fa-regular fa-sun"></i> <span>Chế độ sáng</span>';
+    }
+
+    // 2. Hàm chuyển đổi (Chạy khi bấm nút)
+    function toggleDarkMode() {
+        const body = document.body;
+        const btn = document.getElementById('darkModeBtn');
+        
+        body.classList.toggle('dark-mode');
+
+        // Kiểm tra xem vừa bật hay tắt để đổi chữ và icon
+        if (body.classList.contains('dark-mode')) {
+            // Đang tối -> Hiện nút chuyển sang sáng
+            if(btn) btn.innerHTML = '<i class="fa-regular fa-sun"></i> <span>Chế độ sáng</span>';
+            localStorage.setItem('theme', 'dark'); // Lưu lại
+        } else {
+            // Đang sáng -> Hiện nút chuyển sang tối
+            if(btn) btn.innerHTML = '<i class="fa-regular fa-moon"></i> <span>Chế độ tối</span>';
+            localStorage.setItem('theme', 'light'); // Lưu lại
+        }
+    }
+</script>
 </div>

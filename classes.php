@@ -23,7 +23,7 @@ $result = $conn->query($sql);
     <meta charset="UTF-8">
     <title>Quản lý Lớp học</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=<?php echo time(); ?>">
 </head>
 <body>
     <div class="container">
@@ -60,8 +60,8 @@ $result = $conn->query($sql);
                                 Sĩ số: <strong><?php echo $row['student_count']; ?></strong> học sinh
                             </p>
                             
-                            <a href="#" class="btn-primary" style="width: 100%; text-align: center; font-size: 13px;">
-                                Xem danh sách
+                            <a href="class_detail.php?id=<?php echo $row['id']; ?>" class="btn-primary" style="width: 100%; text-align: center; font-size: 13px;">
+                            Xem chi tiết lớp
                             </a>
                         </div>
                     <?php endwhile; ?>

@@ -8,7 +8,7 @@ if (!isset($_SESSION['user_id'])) {
     exit();
 }
 
-// Lấy danh sách đề thi từ CSDL (Mới nhất lên đầu)
+// Lấy danh sách đề thi (Mới nhất lên đầu)
 $sql = "SELECT * FROM exams ORDER BY created_at DESC";
 $result = $conn->query($sql);
 ?>
@@ -18,14 +18,14 @@ $result = $conn->query($sql);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quản lý Đề thi</title>
+    <title>Danh sách Đề thi</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=<?php echo time(); ?>">
 </head>
 <body>
     <div class="container">
         <?php 
-        $page = 'exams'; // Khai báo đây là trang Exams
+        $page = 'exams'; 
         include 'includes/sidebar.php'; 
         ?>
 
@@ -33,11 +33,23 @@ $result = $conn->query($sql);
             <div class="page-header">
                 <div class="title-section">
                     <h2>Danh sách đề thi</h2>
-                    <p>Quản lý tất cả bài kiểm tra của bạn</p>
+                    <p>
+                        <?php if($_SESSION['role'] == 'student'): ?>
+                            Chọn đề thi đang mở để bắt đầu làm bài.
+                        <?php else: ?>
+                            Quản lý các bài kiểm tra của bạn.
+                        <?php endif; ?>
+                    </p>
                 </div>
-                <a href="create_exam.php" class="btn-create">
-                    <i class="fa-solid fa-plus"></i> Tạo đề thi
-                </a>
+                
+                <div style="display: flex; gap: 10px;">
+                    <a href="import_exam.php" class="btn-create" style="background: #27ae60;">
+                        <i class="fa-solid fa-file-word"></i> Nhập từ Word
+                    </a>
+                    <a href="create_exam.php" class="btn-create">
+                        <i class="fa-solid fa-plus"></i> Tạo thủ công
+                    </a>
+</div>
             </div>
 
             <div class="table-container">
@@ -55,47 +67,70 @@ $result = $conn->query($sql);
                         <?php if ($result->num_rows > 0): ?>
                             <?php $stt = 1; while($row = $result->fetch_assoc()): ?>
                                 <tr>
-                                    <td><?php echo $stt++; ?></td>
-                                    <td style="font-weight: 600; color: #1a2c5b;">
-                                        <?php echo htmlspecialchars($row['title']); ?>
+                                    <td style="font-weight:bold; color:#9ca3af; text-align:center;">
+                                        <?php echo str_pad($stt++, 2, '0', STR_PAD_LEFT); ?>
                                     </td>
+
                                     <td>
-                                        <?php echo date('d/m/Y H:i', strtotime($row['created_at'])); ?>
+                                        <span class="exam-title"><?php echo htmlspecialchars($row['title']); ?></span>
+                                        <span class="exam-id">ID: #<?php echo $row['id']; ?></span>
                                     </td>
+
                                     <td>
-                                <a href="toggle_status.php?id=<?php echo $row['id']; ?>" style="text-decoration: none;">
-                                <?php if($row['status'] == 1): ?>
-                                    <span class="badge success">
-                                    <i class="fa-solid fa-unlock"></i> Đang mở
-                                    </span>
-                                <?php else: ?>
-                                    <span class="badge danger">
-                                    <i class="fa-solid fa-lock"></i> Đã đóng
-                                    </span>
-                                    <?php endif; ?>
-                                </a>
-</td>
+                                        <div class="date-info">
+                                            <i class="fa-regular fa-calendar-days"></i>
+                                            <?php echo date('d/m/Y', strtotime($row['created_at'])); ?>
+                                            <span style="font-size:12px; opacity:0.7; margin-left:5px;">
+                                                (<?php echo date('H:i', strtotime($row['created_at'])); ?>)
+                                            </span>
+                                        </div>
+                                    </td>
+
                                     <td>
-                                        <a href="exam_detail.php?id=<?php echo $row['id']; ?>" class="btn-action view" title="Soạn câu hỏi">
-                                            <i class="fa-solid fa-pen-to-square"></i>
+                                        <a href="toggle_status.php?id=<?php echo $row['id']; ?>">
+                                            <?php if($row['status'] == 1): ?>
+                                                <span class="badge success"><i class="fa-solid fa-circle-check"></i> Đang mở</span>
+                                            <?php else: ?>
+                                                <span class="badge danger"><i class="fa-solid fa-lock"></i> Đã đóng</span>
+                                            <?php endif; ?>
                                         </a>
-    
-                                        <a href="delete_exam.php?id=<?php echo $row['id']; ?>" class="btn-action delete" title="Xóa" 
-                                            onclick="return confirm('CẢNH BÁO: Xóa đề thi sẽ xóa hết câu hỏi bên trong. Bạn chắc chắn chứ?');">
-                                            <i class="fa-solid fa-trash"></i>
-                                        </a>
+                                    </td>
+                                            
+                                    <td>
+                                        <?php if ($_SESSION['role'] != 'student'): ?>
+                                            <div style="display: flex;">
+                                                <a href="exam_detail.php?id=<?php echo $row['id']; ?>" class="btn-action view" title="Sửa đề thi">
+                                                    <i class="fa-solid fa-pen"></i>
+                                                </a>
+                                                <a href="delete_exam.php?id=<?php echo $row['id']; ?>" class="btn-action delete" title="Xóa đề thi" 
+                                                   onclick="return confirm('Bạn có chắc chắn muốn xóa không?');">
+                                                    <i class="fa-solid fa-trash"></i>
+                                                </a>
+                                            </div>
+                                        <?php else: ?>
+                                            <?php if($row['status'] == 1): ?>
+                                                <a href="take_exam.php?id=<?php echo $row['id']; ?>" class="btn-take-exam">
+                                                    <i class="fa-solid fa-play"></i> Làm bài
+                                                </a>
+                                            <?php else: ?>
+                                                <span style="color:#9ca3af; font-size:13px; font-style:italic;">
+                                                    <i class="fa-solid fa-ban"></i> Chưa mở
+                                                </span>
+                                            <?php endif; ?>
+                                        <?php endif; ?>
                                     </td>
                                 </tr>
                             <?php endwhile; ?>
                         <?php else: ?>
                             <tr>
-                                <td colspan="5" style="text-align:center; padding: 20px;">
-                                    Chưa có đề thi nào. Hãy tạo mới!
+                                <td colspan="5" class="empty-state">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/7486/7486747.png">
+                                    <p>Chưa có đề thi nào được tạo.</p>
                                 </td>
                             </tr>
                         <?php endif; ?>
                     </tbody>
-                </table>
+                                    </table>
             </div>
         </div>
     </div>
